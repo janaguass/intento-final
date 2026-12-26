@@ -601,6 +601,131 @@ button[type="submit"]:hover {
 .resource-card a:hover {
   color: var(--color-secondary);
 }
+
+/* Weather */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.weather-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  min-width: 78px;
+}
+
+.weather-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.weather-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.weather-temp {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.weather-city {
+  font-size: 0.72rem;
+  color: var(--color-text);
+  opacity: 0.85;
+  text-align: center;
+}
+
+.weather-error {
+  font-size: 0.75rem;
+  color: var(--color-text);
+  opacity: 0.75;
+}
+/* Sección Proyectos en Progreso */
+.proyectos {
+  margin-top: var(--spacing-xl, 3rem);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.project-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--color-text);
+}
+
+.project-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  opacity: 0.9;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tag {
+  font-size: 0.78rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(128, 128, 128, 0.15);
+  color: var(--color-text);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.btn-project {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: var(--color-primary, #2563eb);
+  color: #ffffff;
+}
+
+.btn-project.btn-demo {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid rgba(128, 128, 128, 0.45);
+}
 /* Footer */
 footer {
   text-align: center;

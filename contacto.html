@@ -11,11 +11,11 @@
       type="image/x-icon" 
     />
     <title>Contacto</title>
-     <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-       <header class="header">
+    <header class="header">
       <div class="container header-content">
         <div class="logo">
           <a href="index.html">
@@ -25,15 +25,16 @@
 
         <nav class="nav"> 
           <ul class="nav-list">
-         <li><a href="about.html" class="nav-about">About</a></li>
-         <li><a href="index.html#skills" class="nav-skills">Skills</a></li>
-         <li><a href="index.html#cheatsheets" class="nav-cheatsheets">Cheatsheets</a></li> 
-         <li><a href="index.html#recursos" class="nav-recursos">Recursos</a></li>    
-         <li><a href="contacto.html" class="nav-contacto">Contacto</a></li>
-         </ul>
+            <li><a href="about.html" class="nav-about">About</a></li>
+            <li><a href="index.html#skills" class="nav-skills">Skills</a></li>
+            <li><a href="index.html#cheatsheets" class="nav-cheatsheets">Cheatsheets</a></li> 
+            <li><a href="recursos.html" class="nav-recursos">Recursos</a></li>    
+            <li><a href="contacto.html" class="nav-contacto">Contacto</a></li>
+          </ul>
         </nav>
 
         <div class="header-actions">
+          <div id="weather-widget" class="weather-widget" aria-live="polite"></div>
           <button id="dark-mode-btn" class="dark-mode-btn" aria-label="Cambiar modo">🌙</button>
           <button class="hamburger" id="hamburger" aria-label="Menú de navegación">
             <span></span>
@@ -42,40 +43,46 @@
           </button>
         </div>
       </div>
-    </header> 
-    <main class="main">
-    <div class="container">
-<section>
-  <form action="#" method="POST">
-    <fieldset>
-      <legend>Datos personales</legend>
-      <div>
-        <label for="nombre">Nombre completo</label>
-        <input type="text" id="nombre" name="nombre" placeholder="Ej:Jana Araguas" required/>
-      </div>
-      <div>
-      <label for="email">Email:</label>
-      <input type="email" id="email" name="email" required />
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Mensaje</legend>
-      <div>
-        <label for="asunto">Asunto</label>
-        <input type="text" id="asunto" name="asunto" required />
-      </div>
-      <div>
-      <label for="mensaje">Mensaje</label>
-      <textarea id="mensaje" cols="50" rows="10" required> </textarea>
-</div>
-<button type="submit">Enviar</button>
-    </fieldset>
+    </header>
 
-    </form>
-</section>
-    </div>
+    <main class="main">
+      <div class="container">
+        <section>
+          <form action="https://formsubmit.co/jana.araguasg@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nuevo mensaje desde CV Portfolio" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <fieldset>
+              <legend>Datos personales</legend>
+              <div>
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Jana Araguas" required />
+              </div>
+              <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required />
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Mensaje</legend>
+              <div>
+                <label for="asunto">Asunto</label>
+                <input type="text" id="asunto" name="asunto" required />
+              </div>
+              <div>
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" cols="50" rows="10" required></textarea>
+              </div>
+              <button type="submit">Enviar</button>
+            </fieldset>
+          </form>
+        </section>
+      </div>
     </main>
-     <footer>
+
+    <footer>
       <p>&copy; 2026 Mi sitio web - Jana Araguas</p>
     </footer>
     <script type="module" src="./js/main.js"></script>

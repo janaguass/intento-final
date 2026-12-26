@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <header class="header">
+<header class="header">
       <div class="container header-content">
         <div class="logo">
           <a href="index.html">
@@ -26,14 +26,15 @@
         <nav class="nav"> 
           <ul class="nav-list">
             <li><a href="about.html" class="nav-about">About</a></li>
-            <li><a href="#skills" class="nav-skills">Skills</a></li>
-            <li><a href="#cheatsheets" class="nav-cheatsheets">Cheatsheets</a></li> 
-            <li><a href="recursos.html" class="nav-recursos">Recursos</a></li>   
+            <li><a href="index.html#skills" class="nav-skills">Skills</a></li>
+            <li><a href="index.html#cheatsheets" class="nav-cheatsheets">Cheatsheets</a></li> 
+            <li><a href="recursos.html" class="nav-recursos">Recursos</a></li>    
             <li><a href="contacto.html" class="nav-contacto">Contacto</a></li>
           </ul>
         </nav>
 
         <div class="header-actions">
+          <div id="weather-widget" class="weather-widget" aria-live="polite"></div>
           <button id="dark-mode-btn" class="dark-mode-btn" aria-label="Cambiar modo">🌙</button>
           <button class="hamburger" id="hamburger" aria-label="Menú de navegación">
             <span></span>
@@ -42,7 +43,7 @@
           </button>
         </div>
       </div>
-    </header> 
+    </header>
 
     <main class="main">
       <div class="container">
@@ -61,6 +62,36 @@
         <section class="cheatsheets">
           <h2>Cheatsheets</h2>
           <div id="cheatsheets" class="cheatsheets-grid"></div>
+        </section>
+        <section class="proyectos">
+          <h2>Proyectos en Progreso</h2>
+          <div class="projects-grid">
+            <article class="project-card">
+              <h3>Porfolio Full Stack</h3>
+              <p>Sitio web personal modular con cheatsheets interactivas, pestañas de recursos, modo oscuro persistente y widget del clima en tiempo real. </p>
+              <div class="project-class"> 
+                <span class="project-tag">HTML5</span>
+                <span class="project-tag">CSS3</span>
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">WeatherAPI</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://github.com/janaguass/intento-final.git" target="_blank" rel="noopener noreferrer" class="btn-project">Ver en GitHub</a>
+              </div>
+            </article>
+            <article class="project-card">
+              <h3>Project Break modulo 1 </h3>
+              <p>Proyecto de final de módulo con reloj, tiempo real, creador seguro de contraseñas y guardado de links de interés.</p>
+              <div class="project-tags"> 
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">CSS3</span>
+                <span class="project-tag">JavaScript</span>
+                <div class="project-actions">
+                  <a href="https://github.com/janaguass/project-break-1-dashboard.git" target="_blank" rel="noopener noreferrer" class="btn-project">Ver en GitHub</a>
+                  <a href="https://janaguass.github.io/project-break-1-dashboard/" target="_blank" rel="noopener noreferrer" class="btn-project">Demo en vivo</a>
+                </div>
+            </article>
+          </div>
         </section>
 
       </div>
