@@ -1,23 +1,30 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
+/* 1. Variables (Design Tokens)
+   Centralizan colores, espaciados y tipografía para cambiar el tema sin tocar reglas. */
 :root {
   --color-primary: #ff6b6b;
   --color-secondary: #4ecdc4;
   --color-text: #2d3748;
   --color-bg: #f7fafc;
   --color-white: #ffffff;
+
   --spacing-xs: 8px;
   --spacing-sm: 16px;
   --spacing-md: 24px;
   --spacing-lg: 48px;
+  --spacing-xl: 48px; /* Definida para evitar el fallback de .proyectos */
+
   --header-height: 70px;
+
   --font-light: 300;
   --font-regular: 400;
   --font-bold: 900;
 }
 
+/* 2. Base y estructura global */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: smooth; /* Desplazamiento suave en enlaces con ancla (#skills, #cheatsheets) */
 }
 
 body {
@@ -28,12 +35,12 @@ body {
   line-height: 1.6;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  min-height: 100vh; /* Permite empujar el footer al fondo con margin-top: auto */
 }
 
 .main {
   flex: 1;
-  margin-top: calc(var(--header-height) + var(--spacing-md));
+  margin-top: calc(var(--header-height) + var(--spacing-md)); /* Compensa el header fixed */
 }
 
 .container {
@@ -42,7 +49,7 @@ body {
   padding: 0 var(--spacing-md);
 }
 
-/* Header y Navegación */
+/* 3. Cabecera, navegación y controles */
 .header {
   position: fixed;
   top: 0;
@@ -72,12 +79,8 @@ body {
 }
 
 @keyframes heartbeat {
-  0% { transform: scale(1); }
-  14% { transform: scale(1.1); }
-  28% { transform: scale(1); }
-  42% { transform: scale(1.1); }
-  70% { transform: scale(1); }
-  100% { transform: scale(1); }
+  0%, 28%, 70%, 100% { transform: scale(1); }
+  14%, 42% { transform: scale(1.1); }
 }
 
 .header-actions {
@@ -86,7 +89,7 @@ body {
   gap: var(--spacing-sm);
 }
 
-/* Botón Modo Oscuro */
+/* Botón de modo oscuro */
 #dark-mode-btn {
   background: transparent;
   border: 2px solid var(--color-primary);
@@ -115,6 +118,7 @@ body.dark-mode #dark-mode-btn:hover {
   background-color: var(--color-secondary);
 }
 
+/* Navegación responsive (desplegable superior en móvil, en línea desde 768px) */
 .nav-list {
   display: none;
 }
@@ -143,6 +147,7 @@ body.dark-mode #dark-mode-btn:hover {
   .hamburger {
     display: none;
   }
+
   .nav-list {
     display: flex;
     gap: var(--spacing-md);
@@ -150,7 +155,6 @@ body.dark-mode #dark-mode-btn:hover {
   }
 }
 
-/* Menú móvil desplegable */
 @media screen and (max-width: 767px) {
   .nav {
     display: none;
@@ -176,21 +180,61 @@ body.dark-mode #dark-mode-btn:hover {
   }
 }
 
-/* Modo oscuro */
+/* Widget del clima (rellenado por js/utils/weather.js) */
+.weather-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.15;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  min-width: 78px;
+}
+
+.weather-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.weather-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.weather-temp {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.weather-city,
+.weather-error {
+  font-size: 0.75rem;
+  color: var(--color-text);
+  opacity: 0.85;
+  text-align: center;
+}
+
+/* 4. Tema oscuro (sobreescribe tokens de superficie y texto) */
 body.dark-mode {
   --color-text: #f7fafc;
   --color-bg: #121824;
   --color-white: #1e293b;
 }
 
-/* Secciones del Main */
+/* 5. Secciones principales y tarjetas (index.html) */
 .main section {
   background-color: var(--color-white);
   padding: var(--spacing-md);
   margin-bottom: var(--spacing-md);
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  scroll-margin-top: calc(var(--header-height) + var(--spacing-sm));
+  scroll-margin-top: calc(var(--header-height) + var(--spacing-sm)); /* Evita que el header tape anclas */
 }
 
 .main section h2 {
@@ -201,7 +245,6 @@ body.dark-mode {
   padding-bottom: var(--spacing-xs);
 }
 
-/* Rejilla y tarjetas de Skills */
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -238,7 +281,84 @@ body.dark-mode {
   color: var(--color-primary);
 }
 
-/* Contacto */
+/* Proyectos en progreso (Project Break) */
+.proyectos {
+  margin-top: var(--spacing-xl);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: 10px;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(128, 128, 128, 0.25);
+}
+
+.project-card h3,
+.project-card p {
+  margin: 0;
+  color: var(--color-text);
+}
+
+.project-card h3 {
+  font-size: 1.15rem;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.project-tag {
+  font-size: 0.78rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background-color: rgba(128, 128, 128, 0.15);
+  color: var(--color-text);
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.btn-project {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-project.btn-demo {
+  background-color: transparent;
+  color: var(--color-text);
+  border: 1px solid rgba(128, 128, 128, 0.45);
+}
+
+/* 6. Formulario de contacto (contacto.html) */
 form {
   display: flex;
   flex-direction: column;
@@ -273,7 +393,8 @@ label {
   font-size: 0.95rem;
 }
 
-input, textarea {
+input,
+textarea {
   width: 100%;
   padding: 10px 12px;
   border: 1px solid #cbd5e0;
@@ -286,7 +407,8 @@ input, textarea {
   transition: border-color 0.3s ease;
 }
 
-input:focus, textarea:focus {
+input:focus,
+textarea:focus {
   outline: none;
   border-color: var(--color-secondary);
 }
@@ -308,7 +430,7 @@ button[type="submit"]:hover {
   background-color: var(--color-secondary);
 }
 
-/* About */
+/* 7. Página About (about.html) */
 .main h1 {
   font-size: 2.5rem;
   color: var(--color-text);
@@ -337,11 +459,13 @@ button[type="submit"]:hover {
   gap: var(--spacing-xs);
 }
 
-.experiencia-item, .educacion-item {
+.experiencia-item,
+.educacion-item {
   margin-bottom: var(--spacing-sm);
 }
 
-.experiencia-item h3, .educacion-item h3 {
+.experiencia-item h3,
+.educacion-item h3 {
   font-size: 1.1rem;
   color: var(--color-text);
   margin-bottom: 4px;
@@ -354,7 +478,8 @@ button[type="submit"]:hover {
   margin-bottom: var(--spacing-xs);
 }
 
-.educacion-list, .valores-list {
+.educacion-list,
+.valores-list {
   padding-left: 20px;
   display: flex;
   flex-direction: column;
@@ -378,7 +503,7 @@ button[type="submit"]:hover {
   }
 }
 
-/* Cheatsheets (Grid principal y páginas de detalle) */
+/* 8. Cheatsheets (grid en index + detalle y navegación sticky) */
 .cheatsheets-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -472,7 +597,7 @@ button[type="submit"]:hover {
   padding: 0;
   font-size: inherit;
 }
-/* Navegación sticky interna en cheatsheets (oculta en móvil) */
+
 .cheatsheet-layout {
   display: block;
 }
@@ -527,7 +652,8 @@ button[type="submit"]:hover {
     color: var(--color-primary);
   }
 }
-/* Página de Recursos y sistema de Tabs */
+
+/* 9. Recursos y pestañas (recursos.html) */
 .resources-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -602,131 +728,7 @@ button[type="submit"]:hover {
   color: var(--color-secondary);
 }
 
-/* Weather */
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-}
-
-.weather-widget {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1.15;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background-color: var(--color-bg);
-  border: 1px solid rgba(128, 128, 128, 0.25);
-  min-width: 78px;
-}
-
-.weather-top {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.weather-icon {
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
-.weather-temp {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.weather-city {
-  font-size: 0.72rem;
-  color: var(--color-text);
-  opacity: 0.85;
-  text-align: center;
-}
-
-.weather-error {
-  font-size: 0.75rem;
-  color: var(--color-text);
-  opacity: 0.75;
-}
-/* Sección Proyectos en Progreso */
-.proyectos {
-  margin-top: var(--spacing-xl, 3rem);
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.25rem;
-}
-
-.project-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.9rem;
-  padding: 1.25rem;
-  border-radius: 10px;
-  background-color: var(--color-bg);
-  border: 1px solid rgba(128, 128, 128, 0.25);
-}
-
-.project-card h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  color: var(--color-text);
-}
-
-.project-card p {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: var(--color-text);
-  opacity: 0.9;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.project-tag {
-  font-size: 0.78rem;
-  padding: 0.22rem 0.55rem;
-  border-radius: 999px;
-  background-color: rgba(128, 128, 128, 0.15);
-  color: var(--color-text);
-}
-
-.project-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: auto;
-}
-
-.btn-project {
-  display: inline-block;
-  padding: 0.45rem 0.85rem;
-  border-radius: 6px;
-  text-decoration: none;
-  font-size: 0.88rem;
-  font-weight: 600;
-  background-color: var(--color-primary, #2563eb);
-  color: #ffffff;
-}
-
-.btn-project.btn-demo {
-  background-color: transparent;
-  color: var(--color-text);
-  border: 1px solid rgba(128, 128, 128, 0.45);
-}
-/* Footer */
+/* 10. Footer */
 footer {
   text-align: center;
   padding: var(--spacing-md);
